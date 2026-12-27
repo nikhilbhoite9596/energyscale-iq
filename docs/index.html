@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnergyScale IQ v1.1 — Industrial Power, CUP, KO→IFC &amp; Process Ramp Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EQ</div>
+      <div>
+        <h1>EnergyScale IQ <span class="version-pill">v1.1</span></h1>
+        <p class="subtitle">AI-Native Industrial Power, Central Utility Plant, KO→IFC Governance &amp; Continuous-Process Ramp Workbench</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="mode-badge" class="pill pill-info" title="Automatically switches to LIVE_API when FastAPI backend is reachable">MODE: STATIC_DEMO</span>
+      <select id="scenario-select" aria-label="Select Hiring-Panel Scenario">
+        <option value="terafab_grimes_county">Scenario 1: Terafab Grimes County (180 MW &amp; IFB Gate)</option>
+        <option value="austin_cathode_ramp">Scenario 2: Austin Cathode Plant (Calciner &amp; SPC Upset)</option>
+      </select>
+      <button id="theme-toggle" class="btn-secondary" type="button" aria-label="Toggle dark and light theme">Light Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-strip" aria-label="Executive Gate Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Power &amp; BESS Gate</span>
+        <strong id="kpi-power-status" class="kpi-value">—</strong>
+        <span id="kpi-power-detail" class="kpi-sub">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">CUP &amp; Thermal Gate</span>
+        <strong id="kpi-cup-status" class="kpi-value">—</strong>
+        <span id="kpi-cup-detail" class="kpi-sub">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">KO → IFC Package Gate</span>
+        <strong id="kpi-ifc-status" class="kpi-value">—</strong>
+        <span id="kpi-ifc-detail" class="kpi-sub">Loading...</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Process Ramp / SPC</span>
+        <strong id="kpi-spc-status" class="kpi-value">—</strong>
+        <span id="kpi-spc-detail" class="kpi-sub">Loading...</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Engineering Engines">
+      <button class="tab active" data-tab="power" role="tab" aria-selected="true">1. Power &amp; BESS Sizing</button>
+      <button class="tab" data-tab="cup" role="tab" aria-selected="false">2. CUP &amp; Thermal Balance</button>
+      <button class="tab" data-tab="ifc" role="tab" aria-selected="false">3. KO→IFC Gate &amp; MOC</button>
+      <button class="tab" data-tab="spc" role="tab" aria-selected="false">4. Process Ramp &amp; SPC</button>
+    </nav>
+
+    <!-- Panel 1: Power & BESS -->
+    <section id="panel-power" class="panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Site Load, Substation &amp; BESS Parameters</h2>
+          <div class="form-grid">
+            <label>Critical Process Load (MW)
+              <input id="p-proc" type="number" step="1" value="62" />
+            </label>
+            <label>CUP / Utility Load (MW)
+              <input id="p-cup" type="number" step="1" value="34" />
+            </label>
+            <label>Compute / White-Space (MW)
+              <input id="p-comp" type="number" step="1" value="58" />
+            </label>
+            <label>Utility Interconnect (MW)
+              <input id="p-util" type="number" step="5" value="150" />
+            </label>
+            <label>On-Site Prime Gen (MW)
+              <input id="p-gen" type="number" step="5" value="40" />
+            </label>
+            <label>Ambient Temp (°C, IEEE C57.91)
+              <input id="p-temp" type="number" step="1" value="43" />
+            </label>
+            <label>Ride-Through (Hours)
+              <input id="p-hours" type="number" step="0.5" value="2.0" />
+            </label>
+            <label>Redundancy Scheme
+              <select id="p-red">
+                <option value="N">N</option>
+                <option value="N+1" selected>N+1</option>
+                <option value="N+2">N+2</option>
+              </select>
+            </label>
+          </div>
+          <button id="run-power" class="btn-primary" type="button">Evaluate Power &amp; BESS</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Deterministic Power &amp; BESS Output</h2>
+            <span id="power-hash" class="hash-pill">SHA-256: —</span>
+          </div>
+          <div id="power-metrics" class="metric-grid"></div>
+          <h3>Engineering Findings &amp; Code Gates</h3>
+          <ul id="power-findings" class="findings-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: CUP & Thermal -->
+    <section id="panel-cup" class="panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Central Utility Plant, Calciner &amp; Chem Header</h2>
+          <div class="form-grid">
+            <label>Cooling Load (MW)
+              <input id="c-cool" type="number" step="1" value="52" />
+            </label>
+            <label>CHW Supply Temp (°C)
+              <input id="c-sup" type="number" step="0.5" value="7" />
+            </label>
+            <label>CHW Return Temp (°C)
+              <input id="c-ret" type="number" step="0.5" value="15" />
+            </label>
+            <label>Solid Feed Rate (TPH)
+              <input id="c-tph" type="number" step="1" value="12" />
+            </label>
+            <label>Calciner Target (°C)
+              <input id="c-temp" type="number" step="10" value="820" />
+            </label>
+            <label>Waste Heat Recovery (0–1)
+              <input id="c-whr" type="number" step="0.05" min="0" max="0.9" value="0.30" />
+            </label>
+            <label>Chem Flow Rate (m³/hr)
+              <input id="c-flow" type="number" step="5" value="120" />
+            </label>
+            <label>Pipe Inner Dia (mm, SS316L)
+              <input id="c-dia" type="number" step="2" value="154" />
+            </label>
+          </div>
+          <button id="run-cup" class="btn-primary" type="button">Evaluate CUP &amp; Thermal</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Closed-Loop Thermodynamics &amp; Hydraulics</h2>
+            <span id="cup-hash" class="hash-pill">SHA-256: —</span>
+          </div>
+          <div id="cup-metrics" class="metric-grid"></div>
+          <h3>Engineering Findings &amp; Code Gates</h3>
+          <ul id="cup-findings" class="findings-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: KO->IFC Governance & MOC -->
+    <section id="panel-ifc" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2>KO → 30% → 60% → 90% → IFB → IFP → IFC Package Schedule &amp; Critical Path</h2>
+          <div class="inline-actions">
+            <button id="btn-simulate-moc" class="btn-primary" type="button">Simulate Engineering MOC</button>
+            <span id="ifc-hash" class="hash-pill">SHA-256: —</span>
+          </div>
+        </div>
+        <div id="ifc-gantt" class="svg-box" aria-label="Critical path Gantt chart"></div>
+        <div class="table-wrap">
+          <table id="ifc-table">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Discipline</th>
+                <th>Gate</th>
+                <th>ES–EF (d)</th>
+                <th>Slack</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="moc-output" class="moc-banner" hidden></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Continuous-Process Ramp & SPC -->
+    <section id="panel-spc" class="panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Lot Traveler &amp; Inline SPC Controls</h2>
+          <div class="form-grid">
+            <label>LSL
+              <input id="s-lsl" type="number" step="0.05" value="0.10" />
+            </label>
+            <label>USL
+              <input id="s-usl" type="number" step="0.05" value="0.30" />
+            </label>
+            <label>Calciner Zone Drift (°C)
+              <input id="s-drift" type="number" step="0.5" value="11.5" />
+            </label>
+            <label>Filtration ΔP (bar)
+              <input id="s-dp" type="number" step="0.1" value="1.8" />
+            </label>
+          </div>
+          <label class="full-width">Ordered Measurements (comma-separated)
+            <textarea id="s-data" rows="3">0.19, 0.21, 0.20, 0.22, 0.21, 0.23, 0.22, 0.24, 0.25, 0.24, 0.26, 0.25</textarea>
+          </label>
+          <button id="run-spc" class="btn-primary" type="button">Evaluate Process SPC &amp; RCA</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>SPC Capability &amp; Advisory Upset Triage</h2>
+            <span id="spc-hash" class="hash-pill">SHA-256: —</span>
+          </div>
+          <div id="spc-chart" class="svg-box" aria-label="SPC run chart"></div>
+          <div id="spc-metrics" class="metric-grid"></div>
+          <h3>Advisory Containment &amp; RCA Triage</h3>
+          <ul id="spc-findings" class="findings-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built by <strong>Nikhil Bhoite</strong> · Austin, TX · Deterministic AI-Native EPM/OPM Portfolio</span>
+    <span>
+      <a href="https://nikhilbhoite9596.github.io/stamping-expert/" target="_blank" rel="noopener">Stamping Expert v5.7</a> ·
+      <a href="https://nikhilbhoite9596.github.io/ai-native-datacenter-npi-intelligence/" target="_blank" rel="noopener">DataCenter IQ v1.5.2</a>
+    </span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
