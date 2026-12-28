@@ -1,4 +1,4 @@
-/* EnergyScale IQ v1.1 — True Dual-Mode (LIVE_API / STATIC_DEMO) Deterministic Workbench */
+/* EnergyScale IQ v1.1.1 — True Dual-Mode (LIVE_API / STATIC_DEMO) Deterministic Workbench */
 "use strict";
 
 const STATIC_SCENARIOS = {
@@ -449,7 +449,7 @@ function renderGantt(schedule, totalDays) {
   const width = 760;
   const rowH = 32;
   const height = schedule.length * rowH + 34;
-  const scale = (width - 210) / Math.max(1, totalDays);
+  const scale = (width - 265) / Math.max(1, totalDays);
   const rows = schedule.map((p, idx) => {
     const y = 20 + idx * rowH;
     const x = 180 + p.es * scale;

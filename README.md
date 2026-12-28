@@ -1,11 +1,11 @@
-# EnergyScale IQ v1.1
+# EnergyScale IQ v1.1.1
 
 **AI-Native Industrial Power, Central Utility Plant (CUP), KO→IFC Package Governance & Continuous-Process Scale-Up Workbench**
 
 Built by **Nikhil Bhoite** (Austin, TX) as the third pillar of an AI-native EPM/OPM engineering portfolio:
 1. **[Stamping Expert v5.7](https://nikhilbhoite9596.github.io/stamping-expert/)** — Discrete high-volume automotive tooling & press physics.
 2. **[DataCenter IQ v1.5.2](https://nikhilbhoite9596.github.io/ai-native-datacenter-npi-intelligence/)** — AI compute white-space & cooling commissioning.
-3. **EnergyScale IQ v1.1** *(this repo)* — Front-of-meter power generation, BESS microgrids, Central Utility Plants, `KO → IFC` design-build governance, and continuous energy-material process ramp.
+3. **EnergyScale IQ v1.1.1** *(this repo)* — Front-of-meter power generation, BESS microgrids, Central Utility Plants, `KO → IFC` design-build governance, and continuous energy-material process ramp.
 
 ## Why "Evals Over Roadmaps"
 

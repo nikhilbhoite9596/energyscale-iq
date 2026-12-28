@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "energyscale-iq"
-version = "1.1.0"
+version = "1.1.1"
 description = "AI-Native Industrial Power, Central Utility Plant (CUP), KO-to-IFC Governance & Continuous-Process Scale-Up Workbench"
 readme = "README.md"
 requires-python = ">=3.10"
