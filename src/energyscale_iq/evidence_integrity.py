@@ -40,7 +40,7 @@ class ThresholdProvenance:
 
 @dataclass(frozen=True)
 class EvidenceRecord:
-    """Cryptographically bound execution record for hiring-panel and audit traceability."""
+    """Cryptographically bound execution record for engineering audit traceability."""
 
     engine: str
     version: str

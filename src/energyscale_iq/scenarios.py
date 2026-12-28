@@ -1,4 +1,4 @@
-"""Curated hiring-panel scenarios covering Terafab EPM, Cathode Ramp, and BESS MOC."""
+"""Curated reference engineering scenarios covering Terafab EPM, Cathode Ramp, and BESS MOC."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from energyscale_iq.engines.process_spc import ProcessSPCInput
 
 
 def get_scenarios() -> dict[str, dict[str, Any]]:
-    """Return canonical hiring-panel scenarios ready for API, CLI, and static workbench."""
+    """Return canonical reference scenarios ready for API, CLI, and static workbench."""
     terafab_packages = [
         DesignPackage(
             pkg_id="PKG-CIV-01",
