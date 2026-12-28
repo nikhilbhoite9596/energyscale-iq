@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EnergyScale IQ v1.1.1 — Industrial Power, CUP, KO→IFC &amp; Process Ramp Workbench</title>
+  <title>EnergyScale IQ — Industrial Power, CUP, KO→IFC &amp; Process Ramp Workbench</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">EQ</div>
+      <div class="brand-mark">EQ</div>
       <div>
-        <h1>EnergyScale IQ <span class="version-pill">v1.1.1</span></h1>
-        <p class="subtitle">AI-Native Industrial Power, Central Utility Plant, KO→IFC Governance &amp; Continuous-Process Ramp Workbench</p>
+        <h1>EnergyScale IQ</h1>
+        <p class="subtitle">Deterministic Industrial Power, Central Utility Plant, KO→IFC Governance &amp; Continuous-Process Ramp Workbench</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="mode-badge" class="pill pill-info" title="Automatically switches to LIVE_API when FastAPI backend is reachable">MODE: STATIC_DEMO</span>
+      <span id="mode-badge" class="pill pill-accent" title="Automatically switches to LIVE_API when FastAPI backend is reachable">MODE: STATIC_DEMO</span>
       <select id="scenario-select" aria-label="Select Hiring-Panel Scenario">
         <option value="terafab_grimes_county">Scenario 1: Terafab Grimes County (180 MW &amp; IFB Gate)</option>
         <option value="austin_cathode_ramp">Scenario 2: Austin Cathode Plant (Calciner &amp; SPC Upset)</option>
       </select>
-      <button id="theme-toggle" class="btn-secondary" type="button" aria-label="Toggle dark and light theme">Light Theme</button>
+      <button id="theme-toggle" class="btn-secondary" type="button" aria-label="Toggle dark and light theme">Dark Theme</button>
     </div>
   </header>
 
@@ -47,6 +47,18 @@
         <strong id="kpi-spc-status" class="kpi-value">—</strong>
         <span id="kpi-spc-detail" class="kpi-sub">Loading...</span>
       </div>
+    </section>
+
+    <section class="schematic-card" aria-label="Live Math-Driven Plant Energy and Utility Schematic">
+      <div class="schematic-header">
+        <h2>Live Plant Energy, Utility &amp; Ramp Schematic</h2>
+        <div class="schematic-legend">
+          <span><i class="legend-dot" style="background:var(--pass)"></i>PASS</span>
+          <span><i class="legend-dot" style="background:var(--warn)"></i>WARN</span>
+          <span><i class="legend-dot" style="background:var(--fail)"></i>FAIL</span>
+        </div>
+      </div>
+      <div id="plant-schematic" class="svg-box" style="margin-bottom:0"></div>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Engineering Engines">
@@ -221,8 +233,8 @@
   <footer class="footer">
     <span>Built by <strong>Nikhil Bhoite</strong> · Austin, TX · Deterministic AI-Native EPM/OPM Portfolio</span>
     <span>
-      <a href="https://nikhilbhoite9596.github.io/stamping-expert/" target="_blank" rel="noopener">Stamping Expert v5.7</a> ·
-      <a href="https://nikhilbhoite9596.github.io/ai-native-datacenter-npi-intelligence/" target="_blank" rel="noopener">DataCenter IQ v1.5.2</a>
+      <a href="https://nikhilbhoite9596.github.io/stamping-expert/" target="_blank" rel="noopener">Stamping Expert</a> ·
+      <a href="https://nikhilbhoite9596.github.io/ai-native-datacenter-npi-intelligence/" target="_blank" rel="noopener">DataCenter IQ</a>
     </span>
   </footer>
 

@@ -1,4 +1,4 @@
-/* EnergyScale IQ v1.1.1 — True Dual-Mode (LIVE_API / STATIC_DEMO) Deterministic Workbench */
+/* EnergyScale IQ v2.0 — True Dual-Mode (LIVE_API / STATIC_DEMO) Deterministic Workbench */
 "use strict";
 
 const STATIC_SCENARIOS = {
@@ -445,11 +445,43 @@ function renderMetrics(elId, pairs) {
   document.getElementById(elId).innerHTML = pairs.map(([k, v]) => `<div class="metric-tile"><span>${k}</span><strong>${v}</strong></div>`).join("");
 }
 
+function statusColor(st) {
+  if (st === "PASS") return "var(--pass)";
+  if (st === "WARN") return "var(--warn)";
+  return "var(--fail)";
+}
+
+function renderPlantSchematic(pOut, cOut, iOut, sOut) {
+  const host = document.getElementById("plant-schematic");
+  if (!host) return;
+  const nodes = [
+    { x: 16,  title: "1. GRID + PRIME GEN",   l1: `${pOut.total_real_mw} MW Load`,        l2: `${pOut.supply_margin_mw >= 0 ? "+" : ""}${pOut.supply_margin_mw} MW Margin`, st: pOut.gate_status },
+    { x: 204, title: "2. SUBSTATION + BESS",  l1: `${pOut.total_bays_required} Bays · ${pOut.bess_blocks_required} BESS`, l2: `${pOut.apparent_mva} MVA · ${pOut.effective_c_rate}C`, st: pOut.gate_status },
+    { x: 392, title: "3. CENTRAL UTILITY",    l1: `${cOut.total_chillers_n_plus_1} Chillers (N+1)`, l2: `${cOut.chw_delta_t_c}°C ΔT · ${cOut.chem_velocity_m_s} m/s`, st: cOut.gate_status },
+    { x: 580, title: "4. KO→IFC DESIGN GATE", l1: `${iOut.project_duration_days}d Critical Path`,   l2: `${iOut.blocked_packages_count} Open Blocker(s)`, st: iOut.gate_status },
+    { x: 768, title: "5. PROCESS RAMP / SPC", l1: `Cpk ${sOut.cpk} · ${sOut.first_pass_yield_pct}% FPY`, l2: `${sOut.ramp_readiness}`, st: sOut.gate_status },
+  ];
+  const arrows = [184, 372, 560, 748].map((x) =>
+    `<line x1="${x}" y1="48" x2="${x + 18}" y2="48" stroke="var(--border-strong)" stroke-width="1.5" />
+     <polygon points="${x + 18},44 ${x + 24},48 ${x + 18},52" fill="var(--accent)" />`
+  ).join("");
+  const boxes = nodes.map((n) => `
+    <g>
+      <rect x="${n.x}" y="12" width="168" height="72" rx="6" fill="var(--surface)" stroke="${statusColor(n.st)}" stroke-width="1.5" />
+      <rect x="${n.x}" y="12" width="168" height="4" rx="2" fill="${statusColor(n.st)}" />
+      <text x="${n.x + 10}" y="31" fill="var(--muted)" font-size="9.5" font-weight="700">${n.title}</text>
+      <text x="${n.x + 10}" y="52" fill="var(--text)" font-size="11.5" font-weight="700">${n.l1}</text>
+      <text x="${n.x + 10}" y="70" fill="var(--muted)" font-size="10">${n.l2}</text>
+    </g>
+  `).join("");
+  host.innerHTML = `<svg viewBox="0 0 952 96" role="img" aria-label="Live plant utility and ramp schematic">${arrows}${boxes}</svg>`;
+}
+
 function renderGantt(schedule, totalDays) {
   const width = 760;
   const rowH = 32;
   const height = schedule.length * rowH + 34;
-  const scale = (width - 265) / Math.max(1, totalDays);
+  const scale = (width - 285) / Math.max(1, totalDays);
   const rows = schedule.map((p, idx) => {
     const y = 20 + idx * rowH;
     const x = 180 + p.es * scale;
@@ -459,7 +491,7 @@ function renderGantt(schedule, totalDays) {
       <rect x="${x.toFixed(1)}" y="${y + 4}" width="${w.toFixed(1)}" height="18" rx="4" fill="${fill}" opacity="0.88"></rect>
       <text x="${(x + w + 6).toFixed(1)}" y="${y + 16}" fill="currentColor" font-size="10">${p.duration_days}d${p.on_critical_path ? " [CP]" : ""}</text>`;
   }).join("");
-  document.getElementById("ifc-gantt").innerHTML = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">${rows}</svg>`;
+  document.getElementById("ifc-gantt").innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img">${rows}</svg>`;
 }
 
 function renderSpcChart(vals, lsl, usl, mean) {
@@ -589,6 +621,7 @@ async function refreshAll() {
     ["Readiness", `${sRes.outputs.ramp_readiness}`],
   ]);
   document.getElementById("spc-findings").innerHTML = sRes.outputs.triage_actions.map((a) => `<li><strong>${a.priority}:</strong> ${a.action}</li>`).join("");
+  renderPlantSchematic(pRes.outputs, cRes.outputs, iRes.outputs, sRes.outputs);
 }
 
 function loadScenario(key) {
